@@ -167,19 +167,26 @@ class NuLiga {
 		$o = array(
 			//"transport" => "Requests_Transport_cURL",
 			//"cookies" => $this->cookies,
-			//"proxy" => "localhost:8888",
-			"verify" => false, // true wäre besser, aber uns ist es egal mit welchem Server wir reden
+			"verify" => false,
 			"timeout" => 2*60,
 			"follow_redirects" => "false", 
-			"useragent" => "Mozilla/4.0 (compatible; MSIE 7.0; Windows NT 5.1; Trident/4.0)"
+			"useragent" => "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:162.0) Gecko/20100101 Firefox/162.0"
 			);
 		if (0) $o = array_merge($o, 
 			array("proxy" => "localhost:8888", "verify" => false));
 		$h = array(
 			"Referer" => $referer ? $referer : $url,
-			"Connection" => "close", 
+			"Connection" => "keep-alive", 
+			"Accept" => "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
 			"Accept-Language" => "de",
-		);
+			"Sec-GPC" => "1",
+			"Upgrade-Insecure-Requests" => "1",
+			"Sec-Fetch-Dest" => "document",
+			"Sec-Fetch-Mode" => "navigate",
+			"Sec-Fetch-Site" => "none",
+			"Sec-Fetch-User" => "?1",
+			"Priority" => "u=0, i"
+			);
 		if ($DEB) {
 			$t1 = microtime(true); $t1s = date("H:i:s", (int)$t1); $t1m = $t1*1000%1000;
 			$handle = fopen("helper.log", 'a'); fwrite($handle, "$t1s.$t1m Get $url\r\n"); fclose($handle);
